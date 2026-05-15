@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="AssumeAI — seu WhatsApp atende sozinho 24h. Você assume quando quiser. Configurado por Google Doc, sem código. 1 mês grátis, depois R$ 199/mês." />
+<title>AssumeAI — Seu WhatsApp atende sozinho</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg:        #0a0612;
+    --bg-2:      #100a1c;
+    --bg-light:  #faf7fd;
+    --bg-light-2:#f3eefa;
+    --surface:   #16102a;
+    --surface-2: #1d1636;
+    --border:    rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --border-light: rgba(20, 16, 31, 0.08);
+    --fg:        #f5f3f7;
+    --fg-dim:    #b4adc9;
+    --fg-mute:   #7a738f;
+    --fg-light:  #14101f;
+    --fg-light-dim: #5a5470;
+    --primary:   #a855f7;
+    --primary-2: #d946ef;
+    --primary-soft: rgba(168, 85, 247, 0.14);
+    --grad:      linear-gradient(135deg, #a855f7 0%, #d946ef 100%);
+    --grad-soft: linear-gradient(135deg, rgba(168,85,247,0.18) 0%, rgba(217,70,239,0.10) 100%);
+    --radius-sm: 10px;
+    --radius:    16px;
+    --radius-lg: 24px;
+    --shadow-lg: 0 30px 80px -20px rgba(168, 85, 247, 0.35);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  /* ---------- Reset ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+  ::selection { background: var(--primary); color: white; }
+
+  /* ---------- Layout ---------- */
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  section { position: relative; }
+
+  /* ---------- Type ---------- */
+  h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 6.5vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -0.025em; }
+  h3 { font-size: 1.35rem; letter-spacing: -0.015em; font-weight: 700; }
+  p  { margin: 0; text-wrap: pretty; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--primary-2);
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--primary-soft);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--primary-2);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--primary-2);
+  }
+  .eyebrow.dark { color: var(--primary); background: rgba(168, 85, 247, 0.08); border-color: rgba(168, 85, 247, 0.25); }
+
+  .grad-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.005em;
+    transition: transform .15s ease, box-shadow .25s ease, background .2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--grad);
+    color: white;
+    box-shadow: 0 12px 30px -10px rgba(217, 70, 239, 0.55), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 18px 40px -10px rgba(217, 70, 239, 0.7), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.04);
+    color: var(--fg);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .btn-ghost.light { background: rgba(20,16,31,0.04); color: var(--fg-light); border-color: var(--border-light); }
+  .btn-ghost.light:hover { background: rgba(20,16,31,0.08); }
+  .btn-lg { padding: 18px 28px; font-size: 1.05rem; }
+  .btn .arrow { transition: transform .2s ease; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* ---------- Nav ---------- */
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 0;
+    background: rgba(10, 6, 18, 0.7);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  nav.top.scrolled { border-bottom-color: var(--border); background: rgba(10, 6, 18, 0.85); }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .brand span b { color: var(--fg); }
+  .brand span i { font-style: normal; color: var(--primary-2); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 140px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -20% -20% auto -20%;
+    height: 800px;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 20%, rgba(168, 85, 247, 0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 30%, rgba(217, 70, 239, 0.22) 0%, transparent 60%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero h1 strong { color: var(--fg); font-weight: 800; }
+  .hero h1 .accent { display: inline-block; }
+  .hero h1 .underline {
+    position: relative;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .hero h1 .underline::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0.04em;
+    height: 0.12em;
+    background: var(--grad);
+    opacity: 0.45;
+    border-radius: 4px;
+  }
+  .hero p.lead {
+    margin-top: 24px;
+    color: var(--fg-dim);
+    font-size: 1.15rem;
+    max-width: 560px;
+  }
+  .hero-cta {
+    margin-top: 36px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-trust {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--fg-mute);
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .hero-trust .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--fg-mute); }
+  .hero-trust b { color: var(--fg-dim); font-weight: 600; }
+
+  /* ---------- Phone mockup ---------- */
+  .phone-wrap {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 360px;
+  }
+  .phone-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.3), transparent 70%);
+    filter: blur(30px);
+    z-index: -1;
+  }
+  .phone {
+    background: #0d0818;
+    border: 1px solid var(--border-strong);
+    border-radius: 38px;
+    padding: 14px;
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .phone .notch {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 22px;
+    background: #000;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .chat {
+    background: #1a132c;
+    border-radius: 26px;
+    overflow: hidden;
+    height: 540px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .chat-header {
+    padding: 32px 16px 14px;
+    background: linear-gradient(180deg, #221636 0%, #1a132c 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chat-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: grid; place-items: center;
+    color: white; font-weight: 800;
+    font-size: 0.85rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .chat-name { font-weight: 700; font-size: 0.92rem; line-height: 1.2; }
+  .chat-status { font-size: 0.72rem; color: #6ee7a8; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .chat-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  .chat-body {
+    flex: 1;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.06), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(217, 70, 239, 0.05), transparent 50%),
+      #1a132c;
+  }
+  .bubble {
+    max-width: 78%;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: bubbleIn .45s ease forwards;
+    word-wrap: break-word;
+  }
+  @keyframes bubbleIn { to { opacity: 1; transform: none; } }
+  .bubble.in {
+    align-self: flex-start;
+    background: #2a1f44;
+    color: #e8e3f5;
+    border-bottom-left-radius: 4px;
+  }
+  .bubble.out {
+    align-self: flex-end;
+    background: var(--grad);
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+  }
+  .bubble .time { font-size: 0.62rem; opacity: 0.7; display: block; margin-top: 3px; text-align: right; }
+  .bubble.typing {
+    background: #2a1f44;
+    align-self: flex-start;
+    padding: 12px 14px;
+    display: inline-flex;
+    gap: 4px;
+  }
+  .bubble.typing span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #b4adc9;
+    animation: typing 1.2s infinite;
+  }
+  .bubble.typing span:nth-child(2) { animation-delay: 0.15s; }
+  .bubble.typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typing {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-3px); }
+  }
+  .chat-input {
+    padding: 12px 14px 18px;
+    background: #14102a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .chat-input .fake-input {
+    flex: 1;
+    background: #2a1f44;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-size: 0.8rem;
+    color: var(--fg-mute);
+  }
+  .chat-input .send {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: grid; place-items: center;
+    color: white;
+  }
+  /* ---------- Notification card (owner alert) ---------- */
+  .chat-pause-overlay {
+    position: absolute;
+    inset: 56px 0 56px 0;
+    background: rgba(10, 6, 18, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    gap: 12px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s ease;
+  }
+  .chat-pause-overlay.active { opacity: 1; }
+  .chat-pause-overlay .alert-tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--primary-2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chat-pause-overlay .alert-tag::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--primary-2);
+    box-shadow: 0 0 12px var(--primary-2);
+    animation: pulse 1.5s infinite;
+  }
+  .owner-notif {
+    width: 100%;
+    background: linear-gradient(180deg, #2a1f44 0%, #1f1635 100%);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    text-align: left;
+    box-shadow: 0 8px 24px -8px rgba(168, 85, 247, 0.4);
+  }
+  .owner-notif .head {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 0.85rem;
+    color: var(--fg);
+    margin-bottom: 10px;
+  }
+  .owner-notif .head .bell {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: grid; place-items: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .owner-notif .row { font-size: 0.74rem; line-height: 1.4; margin-bottom: 6px; }
+  .owner-notif .row .k { color: var(--fg-mute); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; }
+  .owner-notif .row .v { color: var(--fg); word-break: break-all; }
+  .owner-notif .row.last { margin-bottom: 0; }
+  .owner-notif .quoted {
+    margin-top: 4px;
+    padding: 8px 10px;
+    background: rgba(168, 85, 247, 0.1);
+    border-left: 2px solid var(--primary);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.78rem;
+    color: var(--fg-dim);
+    font-style: italic;
+  }
+  .owner-notif .footer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.72rem;
+    color: var(--fg-dim);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .owner-notif .footer::before {
+    content: "⏸";
+    color: var(--primary-2);
+  }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 100px 0; position: relative; }
+  .section.light {
+    background: var(--bg-light);
+    color: var(--fg-light);
+  }
+  .section.light .eyebrow { background: rgba(168, 85, 247, 0.08); border-color: rgba(168, 85, 247, 0.2); color: var(--primary); }
+  .section-head {
+    text-align: center;
+    margin: 0 auto 60px;
+    max-width: 720px;
+  }
+  .section-head h2 { margin-top: 18px; }
+  .section-head h2:first-child { margin-top: 0; }
+  .section-head p {
+    margin-top: 18px;
+    color: var(--fg-dim);
+    font-size: 1.1rem;
+  }
+  .section.light .section-head p { color: var(--fg-light-dim); }
+
+  /* ---------- Cards (problem) ---------- */
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .problem-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .problem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -30px rgba(168, 85, 247, 0.25);
+    border-color: rgba(168, 85, 247, 0.3);
+  }
+  .problem-card .num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--primary);
+    letter-spacing: 0.15em;
+  }
+  .problem-card h3 { margin: 14px 0 12px; }
+  .problem-card p { color: var(--fg-light-dim); font-size: 0.96rem; }
+  .problem-card .clock {
+    position: absolute;
+    top: 22px; right: 22px;
+    width: 32px; height: 32px;
+    border: 1px dashed rgba(168, 85, 247, 0.4);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+  }
+
+  /* ---------- Dualidade ---------- */
+  .duality-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .duality-card {
+    background: linear-gradient(180deg, rgba(168, 85, 247, 0.06) 0%, transparent 100%), var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .duality-card .mode-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--primary-2);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .duality-card .mode-tag::before {
+    content: "";
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--primary-2);
+    box-shadow: 0 0 10px var(--primary-2);
+  }
+  .duality-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+  .duality-card .desc { color: var(--fg-dim); margin-bottom: 24px; }
+
+  .mini-chat {
+    background: #0d0818;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mini-chat .bubble { font-size: 0.83rem; max-width: 88%; }
+  .mini-chat .who {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    margin-bottom: 6px;
+  }
+
+  /* ---------- Como funciona ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .step {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 24px 24px 26px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .step .step-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--bg-light-2);
+    border: 1px solid var(--border-light);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .step .step-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--primary);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .step .step-num::before {
+    content: counter(stepc, decimal-leading-zero);
+    background: var(--grad);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
+  .steps { counter-reset: stepc; }
+  .step { counter-increment: stepc; }
+  .step h3 { font-size: 1.15rem; margin: 0; }
+  .step p { color: var(--fg-light-dim); font-size: 0.92rem; margin: 0; }
+
+  /* QR code (compact) */
+  .qr-svg { width: 44px; height: 44px; display: block; }
+
+  /* Google Docs-style mark (original recreation) */
+  .gdoc-mark {
+    width: 36px; height: 44px;
+    position: relative;
+  }
+  .gdoc-mark .page {
+    position: absolute; inset: 0;
+    background: #4285F4;
+    border-radius: 4px;
+    clip-path: polygon(0 0, 70% 0, 100% 22%, 100% 100%, 0 100%);
+  }
+  .gdoc-mark .fold {
+    position: absolute;
+    top: 0; right: 0;
+    width: 30%; height: 22%;
+    background: #2A56C6;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+  .gdoc-mark .lines {
+    position: absolute;
+    left: 18%; right: 18%;
+    top: 45%;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .gdoc-mark .lines span {
+    height: 2px; background: white; border-radius: 1px;
+  }
+  .gdoc-mark .lines span:nth-child(3) { width: 65%; }
+
+  /* WhatsApp-style chat mark (original) */
+  .wa-mark {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    display: grid; place-items: center;
+  }
+  .wa-mark svg { color: white; }
+
+  /* Live pulse next to step 3 title (kept inline) */
+  .live-dot {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 0.65rem;
+    color: #16a34a; text-transform: uppercase; letter-spacing: 0.14em;
+    padding: 3px 8px; background: rgba(34,197,94,0.1);
+    border-radius: 999px; border: 1px solid rgba(34,197,94,0.25);
+    margin-left: 6px;
+  }
+  .live-dot::before {
+    content: "";
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 8px #16a34a;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  /* ---------- Features ---------- */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature:hover {
+    transform: translateY(-3px);
+    border-color: rgba(168, 85, 247, 0.4);
+    background: var(--surface-2);
+  }
+  .feature::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.4), transparent);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .feature:hover::before { opacity: 1; }
+  .feature .ico {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--grad-soft);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+    color: var(--primary-2);
+  }
+  .feature h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .feature p { color: var(--fg-dim); font-size: 0.92rem; }
+
+  /* ---------- Pricing ---------- */
+  .pricing-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .pricing {
+    background:
+      radial-gradient(ellipse at top, rgba(217, 70, 239, 0.18), transparent 60%),
+      var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 32px 48px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--radius-lg);
+    background: var(--grad);
+    z-index: -1;
+    opacity: 0.5;
+    filter: blur(20px);
+  }
+  .promo-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: -32px -48px 32px;
+    padding: 12px 24px;
+    background: var(--grad);
+    color: white;
+    font-size: 0.86rem;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    flex-wrap: wrap;
+  }
+  .promo-banner .promo-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .promo-banner .promo-tag::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  }
+  .countdown {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .cd-label {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .cd-time {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    min-width: 50px;
+    text-align: center;
+  }
+  .pricing .free {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: #4ade80;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 14px;
+  }
+  .pricing .free::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 12px #4ade80;
+  }
+  .pricing .price-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 24px 0 8px;
+  }
+  .price-old {
+    color: var(--fg-mute);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .price-old span {
+    position: relative;
+    display: inline-block;
+  }
+  .price-old span::after {
+    content: "";
+    position: absolute;
+    left: -6px; right: -6px; top: 50%;
+    height: 2px;
+    background: var(--primary-2);
+    border-radius: 2px;
+  }
+  .price-new {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .pricing .currency { font-size: 1.6rem; color: var(--fg-dim); font-weight: 600; }
+  .pricing .amount {
+    font-size: clamp(4rem, 10vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .pricing .per { color: var(--fg-dim); font-size: 1.1rem; }
+  .pricing .pix {
+    color: var(--fg-mute);
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .pricing .pix b { color: var(--fg-dim); font-weight: 600; }
+  .pricing .features-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 28px;
+    margin: 32px auto;
+    text-align: left;
+    max-width: 460px;
+    list-style: none;
+    padding: 0;
+  }
+  .pricing .features-list li {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--fg-dim);
+    font-size: 0.92rem;
+  }
+  .pricing .features-list li::before {
+    content: "";
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d946ef' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .faq-item.open { border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 10px 30px -15px rgba(168, 85, 247, 0.25); }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--fg-light);
+    letter-spacing: -0.01em;
+  }
+  .faq-q .plus {
+    width: 24px; height: 24px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: grid; place-items: center;
+    transition: transform .3s ease, background .25s ease;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .faq-item.open .plus { transform: rotate(45deg); background: var(--grad); color: white; }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+  .faq-a > div {
+    padding: 0 24px 24px;
+    color: var(--fg-light-dim);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    padding: 50px 0 36px;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-meta { color: var(--fg-mute); font-size: 0.88rem; }
+  .footer-meta a:hover { color: var(--fg-dim); }
+
+  /* ---------- Reveal animation ---------- */
+  /* Default: content is visible. Animation only fires when html.js-anim is set
+     by inline script below — guarantees content shows even if scripts/animations fail. */
+  @keyframes revealIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+  html.js-anim .reveal {
+    animation: revealIn .7s ease both;
+  }
+  html.js-anim .reveal.d1 { animation-delay: 0.08s; }
+  html.js-anim .reveal.d2 { animation-delay: 0.16s; }
+  html.js-anim .reveal.d3 { animation-delay: 0.24s; }
+  html.js-anim .reveal.d4 { animation-delay: 0.32s; }
+  html.js-anim .reveal.d5 { animation-delay: 0.40s; }
+  html.js-anim .reveal.d6 { animation-delay: 0.48s; }
+
+  /* Below-the-fold sections: hold until scrolled to (via .in toggle from IO) */
+  html.js-anim .scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  html.js-anim .scroll-reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  html.js-anim .scroll-reveal.d1 { transition-delay: 0.08s; }
+  html.js-anim .scroll-reveal.d2 { transition-delay: 0.16s; }
+  html.js-anim .scroll-reveal.d3 { transition-delay: 0.24s; }
+  html.js-anim .scroll-reveal.d4 { transition-delay: 0.32s; }
+  html.js-anim .scroll-reveal.d5 { transition-delay: 0.40s; }
+  html.js-anim .scroll-reveal.d6 { transition-delay: 0.48s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js-anim .reveal { animation: none; }
+    html.js-anim .scroll-reveal { opacity: 1; transform: none; transition: none; }
+    .bubble { opacity: 1; transform: none; animation: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero { padding: 110px 0 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+    .phone-wrap { order: 2; max-width: 320px; }
+    .card-grid-3, .features-grid, .steps { grid-template-columns: 1fr; }
+    .duality-grid { grid-template-columns: 1fr; }
+    .pricing { padding: 44px 28px; }
+    .pricing .features-list { grid-template-columns: 1fr; }
+    .section { padding: 70px 0; }
+    .section-head { margin-bottom: 40px; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 18px; }
+    .nav-cta-text { display: none; }
+    .nav-cta-text-short { display: inline; }
+    .btn { padding: 12px 18px; font-size: 0.9rem; }
+    .btn-lg { padding: 16px 24px; font-size: 1rem; }
+    .hero h1 { font-size: 2.4rem; }
+    .pricing { padding: 36px 22px; }
+    .promo-banner { margin: -36px -22px 28px; padding: 12px 18px; gap: 10px; }
+    .promo-banner .promo-tag { font-size: 0.62rem; letter-spacing: 0.12em; }
+    .cd-label { display: none; }
+    .pricing .amount { font-size: 4rem; }
+    .hero-trust { font-size: 0.8rem; gap: 12px; }
+  }
+  @media (min-width: 641px) {
+    .nav-cta-text-short { display: none; }
+  }
+</style>
+<script>
+  /* Enable scroll/reveal animations only if browser actually runs them.
+     We probe with a quick test animation; if it ticks, we add html.js-anim. */
+  (function() {
+    try {
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;animation:revealIn .05s linear forwards;';
+      document.documentElement.appendChild(probe);
+      setTimeout(function() {
+        var anim = probe.getAnimations && probe.getAnimations()[0];
+        var ok = anim && anim.currentTime !== null && anim.currentTime > 0;
+        if (ok) document.documentElement.classList.add('js-anim');
+        probe.remove();
+      }, 60);
+    } catch (e) {
+      // No-op: content stays visible.
+    }
+  })();
+</script>
+</head>
+<body>
+
+<!-- =================== NAV =================== -->
+<nav class="top" id="topnav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <img src="assets/logo.png" alt="AssumeAI" />
+      <span><b>Assume</b><i>AI</i></span>
+    </a>
+    <a class="btn btn-primary" href="https://wa.me/5521998784010?text=Oi!%20Tenho%20interesse%20no%20AssumeAI">
+      <span class="nav-cta-text">Testar grátis</span>
+      <span class="nav-cta-text-short">Testar</span>
+      <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- =================== HERO =================== -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow reveal">Atendimento 24h no WhatsApp</span>
+      <h1 class="reveal d1" style="margin-top: 22px;">
+        Seu WhatsApp atende sozinho.<br/>
+        <span class="grad-text underline">Você assume</span> quando quiser.
+      </h1>
+      <p class="lead reveal d2">
+        IA configurada por um Google Doc, sem código. Responde clientes 24h, te chama nos momentos certos e fica em silêncio quando você assume.
+      </p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-primary btn-lg" href="https://wa.me/5521998784010?text=Oi!%20Tenho%20interesse%20no%20AssumeAI">
+          Começar 1 mês grátis
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#como-funciona">
+          Ver como funciona
+        </a>
+      </div>
+      <div class="hero-trust reveal d4">
+        <span><b>Sem cartão</b></span>
+        <span class="dot"></span>
+        <span><b>Sem fidelidade</b></span>
+        <span class="dot"></span>
+        <span><b>1 mês</b> grátis</span>
+      </div>
+    </div>
+
+    <!-- Phone mockup -->
+    <div class="phone-wrap reveal d2">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="chat" id="hero-chat">
+          <div class="chat-header">
+            <div class="chat-avatar">A</div>
+            <div>
+              <div class="chat-name">Atendimento — Estúdio Marca</div>
+              <div class="chat-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body" id="chat-body">
+            <!-- bubbles injected by JS -->
+          </div>
+          <div class="chat-input">
+            <div class="fake-input">Digite uma mensagem…</div>
+            <div class="send">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l18-8-8 18-2-7-8-3z"/></svg>
+            </div>
+          </div>
+          <div class="chat-pause-overlay" id="pause-overlay">
+            <div class="alert-tag">Notificação pro dono</div>
+            <div class="owner-notif">
+              <div class="head">
+                <span class="bell">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v3.4l-1.7 3.4A1 1 0 0 0 5.2 16h13.6a1 1 0 0 0 .9-1.2L18 11.4V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg>
+                </span>
+                Cliente solicitou atendimento
+              </div>
+              <div class="row">
+                <div class="k">NÚMERO DO CLIENTE</div>
+                <div class="v">5521998496100</div>
+              </div>
+              <div class="row last">
+                <div class="k">ÚLTIMA MENSAGEM</div>
+                <div class="quoted">“Pode sim! Sábado às 10h dá?”</div>
+              </div>
+              <div class="footer">O bot está em pausa. Assuma a conversa pelo WhatsApp.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CONCEITO =================== -->
+<section class="section" id="conceito">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <h2>Um número. <span class="grad-text">Dois atendimentos.</span></h2>
+      <p>O mesmo WhatsApp do negócio atende seus clientes <b style="color:var(--fg)">e</b> te dá suporte — automaticamente, sem trocar nada.</p>
+    </div>
+    <div class="duality-grid">
+      <!-- Cliente fala com o assistente -->
+      <div class="duality-card scroll-reveal d1">
+        <span class="mode-tag">Modo Assistente</span>
+        <h3>Cliente fala com o bot</h3>
+        <p class="desc">Quem manda mensagem pro seu WhatsApp é atendido pelo assistente: dúvidas sobre serviços, preços, horário e regras — 24h.</p>
+        <div class="mini-chat">
+          <div class="who">Cliente · 22:47</div>
+          <div class="bubble in">Vocês atendem até que horas amanhã?</div>
+          <div class="who" style="margin-top:6px;">AssumeAI</div>
+          <div class="bubble out">Oi! Amanhã estamos abertos das 9h às 19h, sem fechar pro almoço. Quer agendar?<span class="time">22:47</span></div>
+        </div>
+      </div>
+      <!-- Dono fala com o concierge -->
+      <div class="duality-card scroll-reveal d2">
+        <span class="mode-tag">Modo Concierge</span>
+        <h3>Você fala com o bot</h3>
+        <p class="desc">Quando você manda mensagem pro mesmo número, ele vira o suporte da AssumeAI: edita atendimento, tira dúvidas, gerencia a conta.</p>
+        <div class="mini-chat">
+          <div class="who">Você · 09:12</div>
+          <div class="bubble in">Sobe o preço da sessão pra R$ 220</div>
+          <div class="who" style="margin-top:6px;">AssumeAI</div>
+          <div class="bubble out">Feito. Atualizei no seu Doc e já está valendo nas próximas conversas. ✓<span class="time">09:12</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== COMO FUNCIONA =================== -->
+<section class="section light" id="como-funciona">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <h2>No ar em <span class="grad-text">1 dia.</span> Sem complicação.</h2>
+      <p>Você manda mensagem, preenche um Google Doc do seu jeito, e o bot já está respondendo seus clientes na mesma hora.</p>
+    </div>
+    <div class="steps">
+      <div class="step scroll-reveal d1">
+        <div class="step-num">Passo 01</div>
+        <h3>Manda WhatsApp</h3>
+        <p>Você chama nosso número e a gente envia o Google Doc com as seções organizadas. Suporte humano na primeira config.</p>
+        <div class="step-illust" style="display:flex; align-items:center; justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+      </div>
+      <div class="step scroll-reveal d2">
+        <div class="step-num">Passo 02</div>
+        <h3>Preenche o Doc</h3>
+        <p>Escreve do seu jeito como o bot deve atender — preço, horário, regras, tom de voz. Sem código, sem treinar IA.</p>
+        <div class="step-illust">
+          <div class="doc-line"></div>
+          <div class="doc-line short"></div>
+          <div class="doc-line mid"></div>
+          <div class="doc-line"></div>
+          <div class="doc-line short"></div>
+        </div>
+      </div>
+      <div class="step scroll-reveal d3">
+        <div class="step-num">Passo 03</div>
+        <h3>Bot no ar</h3>
+        <p>Conecta seu WhatsApp por QR Code. Na mesma hora o bot está respondendo seus clientes. Você acompanha tudo.</p>
+        <div class="step-illust" style="display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center;">
+          <div class="qr"></div>
+          <div class="live">AO VIVO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== DIFERENCIAIS =================== -->
+<section class="section" id="diferenciais">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <h2>Não é fluxo de botão. <span class="grad-text">É IA de verdade.</span></h2>
+      <p>O AssumeAI entende contexto, identifica o momento certo de te chamar e fica fora do caminho quando você assume. Esqueça o “digite 1 para preço” — o bot entende a pergunta em linguagem natural, texto e áudio.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature scroll-reveal d1">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h3>Configuração por Google Doc</h3>
+        <p>Você escreve como atende. O bot segue. Mudou o preço? Edita o Doc e reflete em segundos.</p>
+      </div>
+      <div class="feature scroll-reveal d2">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </div>
+        <h3>Transferência contextual</h3>
+        <p>Cliente quer fechar, reclamou ou pediu humano? O bot te chama no privado com o resumo.</p>
+      </div>
+      <div class="feature scroll-reveal d3">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </div>
+        <h3>Auto-pause inteligente</h3>
+        <p>Você responde pelo celular como sempre fez. O bot detecta e fica em silêncio 20min. Sem comando.</p>
+      </div>
+      <div class="feature scroll-reveal d4">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Histórico isolado</h3>
+        <p>Conversa de cada cliente é separada. O bot não mistura contexto entre pessoas diferentes.</p>
+      </div>
+      <div class="feature scroll-reveal d5">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <h3>Suporte pelo WhatsApp</h3>
+        <p>Sem painel, sem ticket. Manda mensagem pro próprio número e o concierge da AssumeAI responde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PRICING =================== -->
+<section class="section" id="preco" style="padding-top: 60px;">
+  <div class="container pricing-wrap">
+    <div class="pricing scroll-reveal">
+      <div class="promo-banner">
+        <span class="promo-tag">Oferta de lançamento</span>
+        <div class="countdown" aria-live="polite">
+          <span class="cd-label">Termina em</span>
+          <span class="cd-time" id="countdown">20:00</span>
+        </div>
+      </div>
+      <div class="free">1 mês grátis</div>
+      <h2>Sem cartão. Sem fidelidade.</h2>
+      <div class="price-row">
+        <div class="price-old"><span>R$ 399</span></div>
+        <div class="price-new">
+          <span class="currency">R$</span>
+          <span class="amount">199</span>
+          <span class="per">/mês</span>
+        </div>
+      </div>
+      <div class="pix">depois do mês grátis · <b>pagamento via Pix</b> · economize R$ 200/mês</div>
+      <ul class="features-list">
+        <li>Atendimento 24h ilimitado</li>
+        <li>Configuração via Google Doc</li>
+        <li>Auto-pause de 20 minutos</li>
+        <li>Transferência contextual</li>
+        <li>Compreensão de áudios</li>
+        <li>Suporte direto no WhatsApp</li>
+      </ul>
+      <a class="btn btn-primary btn-lg" href="https://wa.me/5521998784010?text=Oi!%20Tenho%20interesse%20no%20AssumeAI" style="margin-top: 20px;">
+        Começar 1 mês grátis
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <div style="margin-top: 18px; font-size: 0.85rem; color: var(--fg-mute);">Se não gostar, desativa e fica tudo certo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FAQ =================== -->
+<section class="section light" id="faq">
+  <div class="container">
+    <div class="section-head scroll-reveal">
+      <h2>O que você quer saber.</h2>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Precisa instalar alguma coisa no meu celular?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div>
+          Não. O AssumeAI funciona conectado ao seu número do WhatsApp por QR Code, como o WhatsApp Web. Você continua usando o seu celular do mesmo jeito.
+        </div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>E se eu quiser responder uma conversa eu mesmo?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div>
+          Responde normalmente pelo celular. O bot detecta automaticamente e fica em silêncio por 20 minutos naquela conversa — sem comando, sem app, sem botão.
+        </div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Como configuro o que o bot deve responder?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div>
+          A gente te envia um Google Doc com seções organizadas (sobre o negócio, horário, preços, perguntas frequentes, regras). Você escreve do seu jeito, em linguagem natural. Mudou alguma coisa? Edita o Doc e reflete em segundos.
+        </div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>O bot entende áudio?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div>
+          Sim. O bot transcreve e entende áudios com precisão. Cliente pode mandar mensagem do jeito que preferir.
+        </div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Quando o bot me chama no privado?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div>
+          Quando o cliente quer fechar negócio, quando tem reclamação ou problema sério, quando a dúvida está fora do que você configurou, ou quando o cliente pede pra falar com humano. Você define os gatilhos no Doc.
+        </div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>E se eu não gostar depois do mês grátis?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div>
+          Sem cartão na entrada, sem fidelidade no contrato. Se não rolou, é só avisar e fica tudo certo. A cobrança de R$ 199/mês (preço de lançamento) só acontece se você decidir continuar, e é via Pix.
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div style="text-align: center; margin-top: 56px;">
+      <a class="btn btn-primary btn-lg" href="https://wa.me/5521998784010?text=Oi!%20Tenho%20interesse%20no%20AssumeAI">
+        Quero meu 1 mês grátis
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="container footer-inner">
+    <a href="#top" class="brand">
+      <img src="assets/logo.png" alt="AssumeAI" />
+      <span><b>Assume</b><i>AI</i></span>
+    </a>
+    <div class="footer-meta">
+      © 2026 AssumeAI · Atendimento automático no WhatsApp
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ====== Countdown timer (20 min, persisted in localStorage; resets when expired) ====== */
+  (function() {
+    const el = document.getElementById('countdown');
+    if (!el) return;
+    const KEY = 'assumeai_promo_deadline';
+    const WINDOW_MS = 20 * 60 * 1000; // 20 minutes
+    let deadline;
+    try {
+      const stored = parseInt(localStorage.getItem(KEY) || '0', 10);
+      if (!stored || stored < Date.now()) {
+        deadline = Date.now() + WINDOW_MS;
+        localStorage.setItem(KEY, String(deadline));
+      } else {
+        deadline = stored;
+      }
+    } catch (e) {
+      deadline = Date.now() + WINDOW_MS;
+    }
+    function tick() {
+      let ms = deadline - Date.now();
+      if (ms <= 0) {
+        // Restart cycle silently
+        deadline = Date.now() + WINDOW_MS;
+        try { localStorage.setItem(KEY, String(deadline)); } catch(e){}
+        ms = WINDOW_MS;
+      }
+      const totalSec = Math.floor(ms / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* ====== Nav scroll state ====== */
+  const nav = document.getElementById('topnav');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ====== Reveal on scroll (only for below-the-fold sections) ====== */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.scroll-reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('in'));
+  }
+
+  /* ====== FAQ accordion ====== */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-item').forEach(other => {
+        other.classList.remove('open');
+        const oa = other.querySelector('.faq-a');
+        oa.style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ====== Hero chat animation ====== */
+  const chatBody = document.getElementById('chat-body');
+  const pauseOverlay = document.getElementById('pause-overlay');
+
+  const script = [
+    { side: 'in',  text: 'Oi, vcs atendem amanhã? Que horas abre?', delay: 600 },
+    { side: 'typing', delay: 900 },
+    { side: 'out', text: 'Oi! Amanhã estamos abertos das 9h às 19h, sem fechar pro almoço 😊', time: '14:32', delay: 1400 },
+    { side: 'in',  text: 'E quanto custa a sessão completa?', delay: 1200 },
+    { side: 'typing', delay: 800 },
+    { side: 'out', text: 'A sessão completa sai por R$ 220 e dura 1h30. Posso já reservar um horário pra você?', time: '14:33', delay: 1500 },
+    { side: 'in',  text: 'Pode sim! Sábado às 10h dá?', delay: 1100 },
+    { side: 'pause', delay: 1200 },
+  ];
+
+  let timer;
+  function runScript() {
+    chatBody.innerHTML = '';
+    pauseOverlay.classList.remove('active');
+    let i = 0;
+    const next = () => {
+      if (i >= script.length) {
+        timer = setTimeout(() => runScript(), 4500);
+        return;
+      }
+      const step = script[i++];
+      if (step.side === 'pause') {
+        pauseOverlay.classList.add('active');
+        timer = setTimeout(next, step.delay);
+        return;
+      }
+      if (step.side === 'typing') {
+        const t = document.createElement('div');
+        t.className = 'bubble typing';
+        t.innerHTML = '<span></span><span></span><span></span>';
+        chatBody.appendChild(t);
+        scrollChat();
+        timer = setTimeout(() => {
+          t.remove();
+          next();
+        }, step.delay);
+        return;
+      }
+      // remove any typing indicator
+      const typing = chatBody.querySelector('.bubble.typing');
+      if (typing) typing.remove();
+      const b = document.createElement('div');
+      b.className = 'bubble ' + step.side;
+      b.innerHTML = step.text + (step.time ? '<span class="time">' + step.time + '</span>' : '');
+      chatBody.appendChild(b);
+      scrollChat();
+      // Trim old bubbles to keep chat compact
+      while (chatBody.children.length > 7) {
+        chatBody.removeChild(chatBody.firstChild);
+      }
+      timer = setTimeout(next, step.delay);
+    };
+    next();
+  }
+  function scrollChat() {
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+  // Start
+  runScript();
+
+  /* Pause animation when not visible (perf) */
+  const heroChat = document.getElementById('hero-chat');
+  const heroIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) {
+        clearTimeout(timer);
+      } else {
+        clearTimeout(timer);
+        runScript();
+      }
+    });
+  }, { threshold: 0.1 });
+  heroIo.observe(heroChat);
+</script>
+
+</body>
+</html>
