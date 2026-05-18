@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="AssumeAI — seu WhatsApp atende sozinho 24h. Você assume quando quiser. Configurado por Google Doc, sem código. 1 mês grátis, depois R$ 199/mês." />
+<meta name="description" content="AssumeAI — seu WhatsApp atende sozinho 24h. Você assume quando quiser. Configurado por Google Doc, sem código. 1 mês grátis, depois R$ 149/mês." />
 <title>AssumeAI — Seu WhatsApp atende sozinho</title>
 <link rel="icon" type="image/png" href="assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -151,6 +151,14 @@
     transition: border-color .2s ease, background .2s ease;
   }
   nav.top.scrolled { border-bottom-color: var(--border); background: rgba(10, 6, 18, 0.85); }
+  #nav-cta {
+    transition: opacity .3s ease, transform .3s ease, box-shadow .25s ease, background .2s ease;
+  }
+  #nav-cta.hidden {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+  }
   .nav-inner {
     display: flex;
     align-items: center;
@@ -1083,7 +1091,7 @@
       <img src="assets/logo.png" alt="AssumeAI" />
       <span><b>Assume</b><i>AI</i></span>
     </a>
-    <a class="btn btn-primary" href="https://wa.me/5521998784010?text=Oi!%20Tenho%20interesse%20no%20AssumeAI">
+    <a class="btn btn-primary" id="nav-cta" href="#preco">
       <span class="nav-cta-text">Testar grátis</span>
       <span class="nav-cta-text-short">Testar</span>
       <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1104,7 +1112,7 @@
         IA configurada por um Google Doc, sem código. Responde clientes 24h, te chama nos momentos certos e fica em silêncio quando você assume.
       </p>
       <div class="hero-cta reveal d3">
-        <a class="btn btn-primary btn-lg" href="https://wa.me/5521998784010?text=Oi!%20Tenho%20interesse%20no%20AssumeAI">
+        <a class="btn btn-primary btn-lg" href="#preco">
           Começar 1 mês grátis
           <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -1306,14 +1314,14 @@
       <div class="free">1 mês grátis</div>
       <h2>Sem cartão. Sem fidelidade.</h2>
       <div class="price-row">
-        <div class="price-old"><span>R$ 399</span></div>
+        <div class="price-old"><span>R$ 349</span></div>
         <div class="price-new">
           <span class="currency">R$</span>
-          <span class="amount">199</span>
+          <span class="amount">149</span>
           <span class="per">/mês</span>
         </div>
       </div>
-      <div class="pix">depois do mês grátis · <b>pagamento via Pix</b> · economize R$ 200/mês</div>
+      <div class="pix">depois do mês grátis · <b>pagamento via Pix ou cartão</b> · economize R$ 200/mês</div>
       <ul class="features-list">
         <li>Atendimento 24h ilimitado</li>
         <li>Configuração via Google Doc</li>
@@ -1389,7 +1397,7 @@
           <span class="plus">+</span>
         </button>
         <div class="faq-a"><div>
-          Sem cartão na entrada, sem fidelidade no contrato. Se não rolou, é só avisar e fica tudo certo. A cobrança de R$ 199/mês (preço de lançamento) só acontece se você decidir continuar, e é via Pix.
+          Sem cartão na entrada, sem fidelidade no contrato. Se não rolou, é só avisar e fica tudo certo. A cobrança de R$ 149/mês (preço de lançamento) só acontece se você decidir continuar, e é via Pix ou cartão.
         </div></div>
       </div>
     </div>
@@ -1475,6 +1483,19 @@
   } else {
     document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('in'));
   }
+
+  /* ====== Esconde CTA do nav quando seção de preço está visível ====== */
+  (function() {
+    const navCta = document.getElementById('nav-cta');
+    const precoSection = document.getElementById('preco');
+    if (!navCta || !precoSection || !('IntersectionObserver' in window)) return;
+    const precoIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        navCta.classList.toggle('hidden', e.isIntersecting);
+      });
+    }, { threshold: 0.2 });
+    precoIo.observe(precoSection);
+  })();
 
   /* ====== FAQ accordion ====== */
   document.querySelectorAll('.faq-item').forEach(item => {
