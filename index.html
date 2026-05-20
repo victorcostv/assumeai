@@ -827,45 +827,72 @@
     min-width: 50px;
     text-align: center;
   }
-  .pricing .free {
+  .pricing .free-big {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(34, 197, 94, 0.08));
+    border: 1px solid rgba(34, 197, 94, 0.4);
     border-radius: 999px;
-    padding: 6px 14px;
+    padding: 10px 22px;
     color: #4ade80;
-    font-family: var(--mono);
-    font-size: 0.75rem;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    margin-bottom: 14px;
+    letter-spacing: 0.12em;
+    margin: 0 auto 18px;
+    box-shadow: 0 8px 24px -8px rgba(34, 197, 94, 0.4);
   }
-  .pricing .free::before {
+  .pricing .free-big::before {
     content: "";
-    width: 7px; height: 7px;
+    width: 9px; height: 9px;
     border-radius: 50%;
     background: #4ade80;
-    box-shadow: 0 0 12px #4ade80;
+    box-shadow: 0 0 14px #4ade80;
   }
   .pricing .price-row {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    margin: 24px 0 8px;
+    gap: 8px;
+    margin: 8px 0 8px;
   }
-  .price-old {
+  .price-hero {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pricing .currency-zero {
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: white;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .pricing .amount-zero {
+    font-size: clamp(6rem, 16vw, 10rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 60px rgba(217, 70, 239, 0.5);
+  }
+  .price-old-inline {
     color: var(--fg-mute);
-    font-size: 1.1rem;
+    font-size: 1.4rem;
     font-weight: 500;
   }
-  .price-old span {
+  .price-old-inline span {
     position: relative;
     display: inline-block;
   }
-  .price-old span::after {
+  .price-old-inline span::after {
     content: "";
     position: absolute;
     left: -6px; right: -6px; top: 50%;
@@ -873,27 +900,20 @@
     background: var(--primary-2);
     border-radius: 2px;
   }
-  .price-new {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
+  .pricing .after-tag {
+    margin-top: 16px;
+    color: var(--fg-dim);
+    font-size: 1rem;
+    line-height: 1.5;
   }
-  .pricing .currency { font-size: 1.6rem; color: var(--fg-dim); font-weight: 600; }
-  .pricing .amount {
-    font-size: clamp(4rem, 10vw, 6rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .pricing .after-tag b {
+    color: var(--primary-2);
+    font-weight: 700;
   }
-  .pricing .per { color: var(--fg-dim); font-size: 1.1rem; }
   .pricing .pix {
     color: var(--fg-mute);
-    font-size: 0.92rem;
-    margin-bottom: 12px;
+    font-size: 0.88rem;
+    margin-top: 4px;
   }
   .pricing .pix b { color: var(--fg-dim); font-weight: 600; }
   .pricing .features-list {
@@ -1055,7 +1075,9 @@
     .promo-banner { margin: -36px -22px 28px; padding: 12px 18px; gap: 10px; }
     .promo-banner .promo-tag { font-size: 0.62rem; letter-spacing: 0.12em; }
     .cd-label { display: none; }
-    .pricing .amount { font-size: 4rem; }
+    .pricing .amount-zero { font-size: 6.5rem; }
+    .pricing .currency-zero { font-size: 3rem; }
+    .price-old-inline { font-size: 1.2rem; }
     .hero-trust { font-size: 0.8rem; gap: 12px; }
   }
   @media (min-width: 641px) {
@@ -1311,17 +1333,17 @@
           <span class="cd-time" id="countdown">20:00</span>
         </div>
       </div>
-      <div class="free">1 mês grátis</div>
+      <div class="free-big">1 mês grátis</div>
       <h2>Sem cartão. Sem fidelidade.</h2>
       <div class="price-row">
-        <div class="price-old"><span>R$ 349</span></div>
-        <div class="price-new">
-          <span class="currency">R$</span>
-          <span class="amount">149</span>
-          <span class="per">/mês</span>
+        <div class="price-hero">
+          <span class="currency-zero">R$</span>
+          <span class="amount-zero">0</span>
+          <span class="price-old-inline"><span>R$ 349</span></span>
         </div>
       </div>
-      <div class="pix">depois do mês grátis · <b>pagamento via Pix ou cartão</b> · economize R$ 200/mês</div>
+      <div class="after-tag">depois <b>R$ 149/mês</b> · sem cartão · sem fidelidade</div>
+      <div class="pix">pagamento via Pix ou cartão · cancele quando quiser</div>
       <ul class="features-list">
         <li>Atendimento 24h ilimitado</li>
         <li>Configuração via Google Doc</li>
